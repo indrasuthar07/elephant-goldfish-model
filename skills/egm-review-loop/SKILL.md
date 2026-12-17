@@ -184,11 +184,10 @@ On converged, go to Step 3. On cap or churn, write a short list of the open
 findings by severity, then ask the user one question: accept and proceed,
 continue past the cap, or return the document to drafting.
 
-**Crucial Turn-Taking Requirement**: After the resolution phase finishes for a
-given round, the loop driver **MUST respect the turn-taking checkpoint in
-`egm-resolve`**. The driver must remain idle across human turns,
-only looping back to Step 2.1 when the user explicitly confirms they wish to run
-another round of review.
+**Turn-Taking Checkpoint**: After resolution, follow the checkpoint in
+`egm-resolve` and remain idle across human turns. Return to Step 2.1 only when
+the user explicitly confirms another round, so the loop does not advance past
+an unresolved human decision.
 
 ### Step 3: Output Boundary & Final Checkpoint
 

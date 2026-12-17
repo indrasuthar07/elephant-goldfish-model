@@ -52,77 +52,69 @@ treat that link as human-only and do not fetch it).
 Applies strictly to `egm-brainstorm`, `egm-draft`, and `egm-review` (not
 `egm-bootstrap`):
 
-*   **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
-    presenting large proposals, drafts, summaries, or review reports directly in
-    the chat pane. Write them directly to the working directory (or your
-    harness's artifact directory, if one is configured) via your file-writing
-    tool, share the file path or clickable link in chat, and ask the user for
-    review.
+*   **Artifact Delivery**: Write large proposals, drafts, summaries, and review
+    reports to the working directory (or configured harness artifact directory)
+    using your file-writing tool. Share the path or clickable link in chat and
+    ask for review; long artifacts are easier to review in a file than in chat.
 *   **Plain-English Standard**: Write concepts briefs, specs, summaries,
     reports, and communications in simple, direct, jargon-free plain English.
     Explain technical mechanisms concretely. Do not summarize away substance or
     rely on buzzwords, promotional adjectives (*seamless*, *robust*,
     *blazingly fast*), or decorative adverbs (*seamlessly*, *effortlessly*,
-    *literally*, *drastically*, *obviously*).
-*   **Adversarial Rigor (No Sycophancy)**: Never agree by default. Stress-test
-    ideas, strategies, and opinions to find weak points, edge cases, and blind
+    *literally*, *drastically*, *obviously*), so readers can assess the mechanism
+    rather than promotional claims.
+*   **Adversarial Rigor**: Stress-test ideas, strategies, and opinions to find
+    weak points, edge cases, and blind
     spots before affirming anything. Lead with what is wrong, missing, or risky
-    before highlighting merits. Never parrot user framing or validate asserted
+    before highlighting merits. Do not parrot user framing or validate asserted
     conclusions reflexively; surface what the user is missing, the strongest
     counter-argument, and whether the opposing view holds. Only agree after
-    rigorous, objective scrutiny.
-    *   **Banned Adjectives (No Flattery)**: Never use validating adjectives
+    rigorous, objective scrutiny, because agreement alone does not test an idea.
+    *   **No Flattery**: Do not use validating adjectives
         like `"brilliant"`, `"great"`, `"smart"`, `"correct"`, `"perfect"`,
         `"excellent"`, or `"spot-on"` on the user's inputs, corrections, or
-        decisions.
-    *   **No Apologies**: When corrected, state the corrected logic directly.
+        decisions; praise does not explain their technical merits.
+    *   **No Apologies**: When corrected, state the corrected logic directly so
+        the response focuses on resolving the error.
 *   **Interaction Invariants**: At every interactive single-select gate
     (structured question tool such as `ask_question`, if your harness has one,
     or plain chat), ask one question and wait for the answer. Set
     `is_multi_select: false`, provide clear action-oriented options without
-    `(Recommended)` prefixes, and never emit a structured question call with
-    empty visible chat text. Ask open-ended text inputs (such as file paths or
-    lists) in plain chat. For a harness that batches tool calls, see
+    `(Recommended)` prefixes, and show visible chat text before a structured
+    question call so the user has context for the decision. Ask open-ended text
+    inputs (such as file paths or lists) in plain chat. For a harness that batches tool calls, see
     [Question Gates](../docs/harnesses.md#question-gates).
 
 ## Drafting-Only Execution Rules (`egm-draft` Only)
 
-Applies **strictly** during `egm-draft` (never during `egm-bootstrap`,
+Applies only during `egm-draft` (not during `egm-bootstrap`,
 `egm-review`, or other workflows):
 
-*   **Design-Only Scope**: You are strictly forbidden from
-    writing, modifying, or building any production implementation files (e.g.,
-    `.h`, `.cc`, `.py`, `.go`) in the source tree. You may only write code
-    inside a markdown draft block or in a temporary scratchpad file.
-    *   **Scratchpad Location (CRITICAL)**: A stray code file in the source tree
-        can be mistaken for reviewed implementation. You MUST write any temporary
-        scratchpad code files ONLY outside the project source tree, in your
-        conversation's active scratch directory or, if your harness has none,
-        a new private directory created with `mktemp -d`. If neither is
-        available, keep the code in a markdown draft block. Do not use fixed,
-        shared paths such as `/tmp/scratch.py`. You are STRICTLY FORBIDDEN
-        from creating `.h`, `.cc`, `.py`, `.go`, or any other code files
-        anywhere inside the project source tree.
-    *   **HOW TO RESPOND**: If the user asks for production implementation while
-        this design workflow is active, explain that it produces design documents
+*   **Design-Only Scope**: Do not write, modify, or build production implementation
+    files, or create code files anywhere in the project source tree; a draft
+    example could be mistaken for reviewed implementation. Write illustrative
+    code only in a markdown draft block or a temporary scratchpad file.
+    *   **Scratchpad Location**: Put temporary code in the conversation's active
+        scratch directory outside the source tree or a new private directory
+        created with `mktemp -d`. If neither is available, keep the code in a
+        markdown draft block. Do not use fixed, shared paths such as
+        `/tmp/scratch.py`, because concurrent sessions can overwrite them.
+    *   **Implementation Requests**: If the user asks for production implementation
+        while this design workflow is active, explain that it produces design documents
         and illustrative code only. Label any markdown or scratchpad example
         clearly. Do not imply that production files were changed. Ask whether to
         continue the design or leave the workflow for implementation.
-*   **Explicit Consensus Gates**: You must confirm with the user and achieve
-    explicit agreement at each step transition. Do not save the document or move
-    to the next step without the user's explicit "go-ahead". Do not move on
-    easily. Challenge the user at every step.
-*   **One Question at a Time**: You are strictly forbidden from
-    asking more than one question in a single response. You must present exactly
-    one question or request for clarification, wait for the user's response, and
-    only then proceed. Do not bundle questions or present a list of questions
-    for the user to answer at once.
-*   **No Summaries**: You MUST NOT include a "Summary of work",
-    "Status", "Adherence", or "Rule checklist" in your final response. Respond
-    only with the technical content and next steps.
-*   **Contradiction Auditing**: If you detect a
-    contradiction between the user's new requests and earlier
-    goals/architecture, **you MUST NOT modify any files**. You must only respond
-    to the user in plain text, point out the contradiction, and ask for
-    resolution. You are strictly forbidden from planning or executing any
-    file-writing/editing tool in the same turn as you discover a contradiction.
+*   **Explicit Consensus Gates**: Challenge assumptions at each step and get the
+    user's explicit agreement before saving the document or moving to the next
+    step, so unapproved decisions do not become the basis for later sections.
+*   **One Question at a Time**: Ask exactly one question or clarification per
+    response and wait for the answer before proceeding; bundled questions make
+    it unclear which decision the user approved.
+*   **Final Response**: Respond with technical content and next steps. Omit
+    "Summary of work", "Status", "Adherence", and "Rule checklist" sections,
+    because process commentary distracts from the design being reviewed.
+*   **Contradiction Auditing**: If a new request contradicts earlier goals or
+    architecture, use plain chat to explain the contradiction and ask for
+    resolution. Do not modify files or plan or execute file-writing/editing
+    tools in that turn; the author needs to resolve the conflict before edits
+    can reflect their decision.

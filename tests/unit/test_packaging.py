@@ -58,6 +58,7 @@ def test_runtime_bundle_is_complete_and_reproducible(
     assert ("skills/egm-in-chat/SKILL.md" in names) == (target == "openai")
     for skill in source.glob("skills/*/SKILL.md"):
       prefix = skill.parent.relative_to(source)
+      assert bundle.read((prefix / "SKILL.md").as_posix()) == skill.read_bytes()
       metadata = yaml.safe_load(bundle.read((prefix / "agents/openai.yaml").as_posix()))
       interface = metadata["interface"]
       assert interface["display_name"]
@@ -70,6 +71,8 @@ def test_runtime_bundle_is_complete_and_reproducible(
         assert ElementTree.fromstring(data).tag == "{http://www.w3.org/2000/svg}svg"
     assert "skills/egm-bootstrap/references/worker-return.schema.json" in names
     assert "skills/egm-bootstrap/references/templates.md" in names
+    shared_rules = "resources/execution_instructions.md"
+    assert bundle.read(shared_rules) == (source / shared_rules).read_bytes()
     assert "resources/document_standards/feature-spec-standard.md" in names
     assert "agents/design_critic.md" in names
     assert "docs/codex.md" in names

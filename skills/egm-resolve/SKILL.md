@@ -132,9 +132,9 @@ proceed:
 -   **Custom instruction / Wildcard request**: Reply with any custom
     instruction, question, or out-of-band request."*
 
-You **MUST** immediately yield active execution by calling **zero tools** in
-this turn payload. You must stop execution and go idle, waiting for the human
-developer to comment on/edit the artifact or reply in the chat.
+Yield immediately with zero tools in this turn and wait for the human developer
+to comment on/edit the artifact or reply in chat; proposed edits need their
+decision before execution can continue.
 
 Interpret the user's action/response as follows:
 

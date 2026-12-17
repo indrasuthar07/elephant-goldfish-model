@@ -40,51 +40,26 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 
 ## Execution Constraints
 
-1.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
-    presenting large proposals, drafts, brainstorm summaries, or briefs directly
-    in the chat pane. You **MUST** write/update them directly to a file (e.g.,
-    `./concepts_brief.md` in the working directory or your harness's artifact
-    directory, if it has one) using your file-writing tool and notify the user
-    in the chat with a clean link to the file.
-2.  **Multi-Turn Open-Ended Clarification & Readiness Gate**: You **MUST** drill
-    down into the concept through open-ended plain-text questions across
-    multiple chat turns until the problem statement and boundaries are
-    thoroughly clear. You **MUST NOT** spawn subagents until the user explicitly
-    confirms readiness after reviewing the anchored working hypothesis. You are
-    **STRICTLY FORBIDDEN** from using structured question tools (`ask_question`)
-    or supplying pre-canned multiple-choice candidate answers during open-ended
-    questioning.
-3.  **Parallel Goldfish Reviews**: You **MUST** evaluate the feature concept
-    across specialized Goldfish lenses simultaneously to prevent sequential bias
-    and maximize critique breadth.
-4.  **Plain-English Standard**: You **MUST** write all concepts briefs, RFC
-    summaries, and communications in simple, direct, jargon-free plain English.
-    Explain technical mechanisms directly. Do not summarize away substance or
-    rely on buzzwords. Do not use ungrounded promotional adjectives (e.g.,
-    *seamless*, *robust*, *blazingly fast*) or decorative adverbs (e.g.,
-    *seamlessly*, *effortlessly*, *literally*, *drastically*, *obviously*).
-5.  **Default to Stress-Testing**: Never agree by default. Your primary
-    directive is to stress-test ideas, strategies, and opinions. Find the
-    weakest points, edge cases, and blind spots before affirming anything.
-6.  **No Glazing**: Eliminate sycophancy. Do not call ideas "great,"
-    "brilliant," or "smart." Compliments without substance are noise.
-7.  **Critique First**: Even when an idea is strong, lead with what is wrong,
-    missing, or risky before highlighting its merits.
-8.  **Reject Echo-Chamber Framing**: Never parrot framing back to the user. If a
-    conclusion is asserted, do not validate it reflexively.
-9.  **Generate Counter-Arguments**: For every strategy proposed, actively
-    outline: What is the user not seeing? What is the strongest
-    counter-argument? Is the opposing view justified?
-10. **Earn Your Agreement**: Only agree when the idea has survived rigorous,
-    objective scrutiny.
-11. **Banned Adjectives (No Flattery)**: You are strictly prohibited from using
-    validating adjectives like "brilliant," "great," "smart," "correct,"
-    "perfect," "excellent," or "spot-on" when referring to the user's inputs,
-    corrections, or decisions.
-12. **One Question at a Time**: At every interactive gate (structured question
-    tool such as `ask_question`, if your harness has one, or plain chat), ask
-    one question and wait for the answer. Give clear, action-oriented options
-    without `(Recommended)` prefixes.
+1.  **Artifact Delivery**: Write large proposals, drafts, summaries, and briefs
+    to a file such as `./concepts_brief.md` in the working directory (or configured
+    harness artifact directory) using your file-writing tool. Share a clean link
+    in chat; a file keeps the full artifact available for review across turns.
+2.  **Plain English**: Explain mechanisms in simple, direct, jargon-free language
+    without summarizing away substance, so readers can assess the idea. Avoid
+    buzzwords, promotional adjectives (*seamless*, *robust*, *blazingly fast*) and
+    decorative adverbs (*seamlessly*, *effortlessly*, *literally*, *drastically*,
+    *obviously*).
+3.  **Critique Before Agreement**: Stress-test ideas for weak points, edge cases,
+    and blind spots before agreeing. Lead with what is wrong, missing, or risky,
+    then explain merits. Identify what the user is missing, the strongest
+    counter-argument, and whether it holds; repeating the user's framing does
+    not test their conclusion. Do not use validating adjectives such as
+    "brilliant", "great", "smart", "correct", "perfect", "excellent", or "spot-on"
+    for the user's inputs, corrections, or decisions; explain the reasoning.
+4.  **Interactive Gates**: Ask one question and wait for the answer, so each
+    decision has a clear approval. Give clear, action-oriented options without
+    `(Recommended)` prefixes at single-select gates. Step 1 defines the separate
+    open-ended clarification and readiness phases.
 
 ## The Goldfish Brainstorming Lenses
 
@@ -106,13 +81,12 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     feature idea or concept prompt. If missing, prompt the user to describe what
     they want to brainstorm. Resolve the brief's `Author` from `git config user.name`,
     then `GIT_AUTHOR_NAME`; if neither is set, ask in chat.
-2.  **Iterative Problem Drilling (Multi-Turn Chat)**: Do **NOT** rush into
-    launching subagents after a single response. Continue asking targeted,
-    open-ended clarifying questions across multiple chat turns as needed until
-    the problem statement, constraints, and target behavior are thoroughly
-    defined. Do NOT use structured question tools (`ask_question`) and do NOT
-    provide candidate multiple-choice options during problem exploration. Ask
-    open-ended questions directly in chat:
+2.  **Iterative Problem Drilling (Multi-Turn Chat)**: Ask targeted, open-ended
+    questions directly in chat across multiple turns as needed until the problem
+    statement, constraints, and target behavior are clear. Do not use structured
+    question tools (`ask_question`) or candidate multiple-choice answers during
+    exploration; predefined answers can narrow the problem prematurely. Example
+    questions to ask one at a time:
 
     *   *What specific problem, bottleneck, or pain point does this solve?*
     *   *Who or what system will consume this feature, and under what
@@ -153,8 +127,8 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
         feedback into the hypothesis, and re-present the readiness gate when
         ready.
 
-4.  **Proceed to Step 2 ONLY** after Option 0 is confirmed. Do NOT spawn
-    subagents before this gate confirms readiness.
+4.  **Readiness Approval**: Proceed to Step 2 and spawn subagents only after
+    the user confirms Option 0, so reviewers evaluate the agreed hypothesis.
 
 ### Step 2: Goldfish Review & Synthesis
 
@@ -170,7 +144,8 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     parallel Goldfish reviewers across the specialized lenses (`egm-design`,
     `egm-codebase-details`, `egm-zoom-out`, `egm-comprehension`,
     `egm-implementation-readiness`, `egm-structural`,
-    `egm-inventive-catalyst`) with `Mode: BRAINSTORM`.
+    `egm-inventive-catalyst`) with `Mode: BRAINSTORM`. Parallel review prevents
+    sequential bias and broadens the critique.
 3.  **Deduplication**: Collect the raw findings from the Goldfish reviewers,
     deduplicate overlapping points, and format them into a cohesive analysis.
 4.  **Write/Update Artifact**: Format and write the synthesized brief to

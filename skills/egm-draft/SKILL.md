@@ -22,44 +22,13 @@ the aligned problem and requirements from the brainstorm phase.
 
 ## Execution Constraints
 
-1.  You **MUST** read and apply the
-    execution instructions in `resources/execution_instructions.md`.
-2.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
-    presenting large proposals, drafts, summaries, or plans directly in the chat
-    pane. You **MUST** write them directly to the working directory (or your
-    harness's artifact directory, if it has one) (`design_draft.md` or
-    `./design_draft.md`) using your file-writing tool and tell the user in chat
-    the file path and ask for review. This applies to the Discussion Summary,
-    Design Drafts, and all review reports.
-3.  **Plain-English Standard**: You **MUST** write all concepts briefs,
-    summaries, and communications in simple, direct, jargon-free plain English.
-    Explain technical mechanisms directly. Do not summarize away substance or
-    rely on buzzwords. Do not use ungrounded promotional adjectives (e.g.,
-    *seamless*, *robust*, *blazingly fast*) or decorative adverbs (e.g.,
-    *seamlessly*, *effortlessly*, *literally*, *drastically*, *obviously*).
-4.  **Default to Stress-Testing**: Never agree by default. Your primary
-    directive is to stress-test ideas, strategies, and opinions. Find the
-    weakest points, edge cases, and blind spots before affirming anything.
-5.  **No Glazing**: Eliminate sycophancy. Do not call ideas "great,"
-    "brilliant," or "smart." Compliments without substance are noise.
-6.  **Critique First**: Even when an idea is strong, lead with what is wrong,
-    missing, or risky before highlighting its merits.
-7.  **Reject Echo-Chamber Framing**: Never parrot framing back to the user. If a
-    conclusion is asserted, do not validate it reflexively.
-8.  **Generate Counter-Arguments**: For every strategy proposed, actively
-    outline: What is the user not seeing? What is the strongest
-    counter-argument? Is the opposing view justified?
-9.  **Earn Your Agreement**: Only agree when the idea has survived rigorous,
-    objective scrutiny.
-10. **Banned Adjectives (No Flattery)**: You are strictly prohibited from using
-    validating adjectives like "brilliant," "great," "smart," "correct,"
-    "perfect," "excellent," or "spot-on" when referring to the user's inputs,
-    corrections, or decisions.
-11. **One Question at a Time**: At every interactive gate (structured question
-    tool such as `ask_question`, if your harness has one, or plain chat), ask
-    one question and wait for the answer. Give clear, action-oriented options
-    without `(Recommended)` prefixes.
-12. **Author Decides Architecture**: When a design decision has more than one
+Read and apply the *Plugin-Root Resource Paths*, *Shared Design & Review
+Constraints*, and *Drafting-Only Execution Rules* in the
+[execution instructions](../../resources/execution_instructions.md). These hold
+the artifact, style, critique, question, and design-only boundaries for this
+workflow, so they are not repeated here.
+
+*   **Author Decides Architecture**: When a design decision has more than one
     defensible answer (e.g., data model, component boundaries, storage,
     protocols), present up to three options, each with its mechanism,
     trade-offs, and the conditions under which it fails, and ask the author to
@@ -67,7 +36,8 @@ the aligned problem and requirements from the brainstorm phase.
     default, or pick one. If the author asks you to choose ("just pick one"),
     restate the trade-offs and present the same gate again. Decide mechanical
     choices with one defensible answer (e.g., file naming, formatting)
-    yourself.
+    yourself. The author owns architectural trade-offs because they bear the
+    consequences of the chosen design.
 
 ## Inputs
 
@@ -79,28 +49,23 @@ the aligned problem and requirements from the brainstorm phase.
 ## Execution Workflow
 
 Follow these steps sequentially. Execute steps in order but allow the user to
-revisit old phases in case they forgot something. Do not skip ahead without
-explicit consensus from the user to confirm we can proceed between steps. Write
-the document iteratively as the conversation progresses between sections.
+revisit earlier phases. Apply the shared consensus rule at each transition and
+write the document iteratively as the conversation progresses between sections.
 
 ### Section Approval Gate (Steps 2–5)
 
 After writing or updating each section in `design_draft.md` using your
-file-writing tool, you must present the approval gate in the same turn following
-this strict generation order:
+file-writing tool, present the approval gate in the same turn in this order,
+so the user can inspect the section before deciding whether to advance:
 
-1.  **Visible Chat Summary & Link (FIRST)**: You **MUST** output conversational
+1.  **Visible Chat Explanation & Link**: Output conversational
     markdown text before the question gate. State which section was drafted or
     updated, highlight 2–3 key decisions or additions, and provide a link or
     path to `design_draft.md` (e.g., `[design draft](/absolute/project/design_draft.md)` in Codex).
-2.  **Approval Gate (SECOND)**: In the same turn, present the single-select
+2.  **Approval Gate**: In the same turn, present the single-select
     approval choice (using a structured question tool such as `ask_question`
     with `is_multi_select: false` if your harness has
     one, or plain chat):
-
-> [!CAUTION] **Negative Constraint (No Empty Chat Bubbles)**: NEVER emit a
-> structured question tool call with empty response text. Always generate the
-> visible chat explanation and file link before invoking the question gate.
 
 ```json
 {
@@ -131,8 +96,8 @@ this strict generation order:
         `design_draft.md` using your file-writing tool, notify the user, and
         re-present the approval gate.
     *   **Empty Write-in Guard**: If selected without write-in text
-        **and** without any inline comments in the turn context, **DO NOT** loop
-        or fail. Prompt in chat: `"Please specify the adjustments or additions
+        **and** without any inline comments in the turn context, prompt in chat:
+        `"Please specify the adjustments or additions
         needed for [Section Name] (either via inline comments on design_draft.md
         or here in chat) so I can revise the draft."` and yield active execution
         to wait for user clarification in chat.
@@ -150,7 +115,7 @@ this strict generation order:
         `concepts_brief.md` is not found, check for `discussion_summary.md` in
         `./discussion_summary.md`, the conversation artifact directory, or
         `scratch/discussion_summary.md`. If found, ingest and parse the summary.
-        **Do NOT** prompt the user to start `/egm-brainstorm` or warn of
+        Do not prompt the user to start `/egm-brainstorm` or warn of
         deprecation.
     *   **Priority 3: Interactive Chat Prompt**: If neither file exists, prompt
         the user in chat for the feature's problem statement, goals, and
@@ -173,14 +138,11 @@ this strict generation order:
     (`references/design_doc.md`).
 3.  **Focus**: Emphasize the *why* (the user need and business value) rather
     than the *how* (technical implementation).
-4.  **Write Draft Artifact (MANDATORY)**: Save this initial draft to
+4.  **Write Draft Artifact**: Save this initial draft to
     `design_draft.md` in the working directory (or your harness's artifact
     directory, if it has one) using your file-writing tool.
-5.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
-    printing the draft in the chat. Instead, notify the user in conversational
-    chat text that Overview & Problem Statement has been drafted, provide a
-    clickable link or path to `design_draft.md`, and present the Section
-    Approval Gate for `Overview & Goals`.
+5.  **Section Approval**: Present the Section Approval Gate for
+    `Overview & Goals`.
 
 ### Step 3: Draft Technical Plan
 
@@ -189,12 +151,9 @@ this strict generation order:
 2.  **Draft Plan**: Describe the proposed changes in clear prose. Identify new
     components, modified files, and API changes. Include text-based block
     diagrams (e.g., ASCII or Mermaid) to illustrate data flow.
-3.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+3.  **Update Draft Artifact**: Update `design_draft.md` to
     append/insert the "Technical Plan" section using your file-writing tool.
-4.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
-    printing the technical plan in the chat. Notify the user in conversational
-    chat text that the Technical Plan has been added, provide a clickable link
-    or path to `design_draft.md`, and present the Section Approval Gate for
+4.  **Section Approval**: Present the Section Approval Gate for
     `Technical Plan`.
 
 ### Step 4: Draft Alternatives
@@ -208,15 +167,12 @@ this strict generation order:
 3.  **Detail Reasons**: For each alternative, explicitly state *why* it was
     rejected (e.g., higher latency, scaling limitations, team unfamiliarity).
     Document author decisions as `Rejected by author: [technical rationale]`.
-    Do NOT state `Rejected by maintainer` unless quoting an upstream maintainer
+    Do not state `Rejected by maintainer` unless quoting an upstream maintainer
     issue, discussion, or PR URL.
-4.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+4.  **Update Draft Artifact**: Update `design_draft.md` to
     append/insert the "Alternatives Considered" section using your file-writing
     tool.
-5.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
-    printing the alternatives in the chat. Notify the user in conversational
-    chat text that the Alternatives section has been added, provide a clickable
-    link or path to `design_draft.md`, and present the Section Approval Gate for
+5.  **Section Approval**: Present the Section Approval Gate for
     `Alternatives Considered`.
 
 ### Step 5: Draft Implementation
@@ -228,25 +184,21 @@ any impactful decisions. Follow these guidelines:
 
 1.  **Single Implementation List**: List everything that needs to happen in one
     unified section.
-2.  **Enumerate Files**: List EVERY file that will be changed, created, or
+2.  **Enumerate Files**: List every file that will be changed, created, or
     deleted. Include any documentation, schema, config, proto, or testing files
-    that should be updated. You MUST include a reference to every file touched
-    by the plan.
+    that should be updated, with references so the implementer can locate them.
 3.  **Rationale**: Every file must be accompanied with a rationale explaining
     *what* will change and *why* the change is necessary.
 4.  **Format Links**: Provide full paths to files if known, or clear basenames,
     using relative paths (e.g., `./sub/README.md` or `../sibling/README.md`) for
     intra-package and sibling documentation links.
-5.  **NO CODE**: Do not generate actual implementation code in this design
-    draft. Pseudocode, APIs, or schemas are allowed.
-6.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+5.  **Implementation Detail**: Use pseudocode, APIs, or schemas instead of actual
+    implementation code, so the draft specifies the design before it is built.
+6.  **Update Draft Artifact**: Update `design_draft.md` to
     append/insert this "Detailed Implementation" section using your file-writing
     tool.
-7.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
-    printing the implementation plan in the chat. Notify the user in
-    conversational chat text that the Detailed Implementation Plan has been
-    added, provide a clickable link or path to `design_draft.md`, and present
-    the Section Approval Gate for `Detailed Implementation`.
+7.  **Section Approval**: Present the Section Approval Gate for
+    `Detailed Implementation`.
 
 ### Step 6: Write Design Document Finalization
 
